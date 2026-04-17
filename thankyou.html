@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>CoreTrust Medical - Thank You</title>
+<link href="style.css" rel="stylesheet">
+</head>
+
+<body>
+
+<div id="header">
+    <img src="logo.png" alt="CoreTrust Medical Logo" width="110">
+    <h1>CoreTrust Medical</h1>
+    <p id="today"></p>
+</div>
+
+<div id="main">
+    <h2>Submission Received</h2>
+    <p style="text-align:center; margin-top:40px;">
+        <strong>Thank you for your submission. We will contact you shortly.</strong>
+    </p>
+</div>
+
+<script>
+document.getElementById("today").innerHTML =
+"Today is: " + new Date().toLocaleDateString();
+</script>
+
+</body>
+</html>

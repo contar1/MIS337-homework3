@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>CoreTrust Medical - Patient Registration</title>
+<link rel="stylesheet" href="style.css">
+<script src="script.js" defer></script>
+</head>
+
+<body>
+
+<div id="header">
+    <img src="logo.png" alt="CoreTrust Medical Logo" width="110">
+    <h1>CoreTrust Medical</h1>
+    <p id="today"></p>
+</div>
+
+<div id="main">
+
+<h2>Patient Registration Form</h2>
+
+<form name="patientForm" action="thankyou.html">
+
+<table>
+
+<tr>
+<td>First Name:</td>
+<td>
+<input type="text" name="first_name" oninput="validateFirstName()">
+<div class="error" id="err_first_name"></div>
+</td>
+
+<td>MI:</td>
+<td>
+<input type="text" name="middle_initial" oninput="validateMI()">
+<div class="error" id="err_mi"></div>
+</td>
+
+<td>Last Name:</td>
+<td>
+<input type="text" name="last_name" oninput="validateLastName()">
+<div class="error" id="err_last_name"></div>
+</td>
+</tr>
+
+<tr>
+<td>DOB:</td>
+<td>
+<input type="date" name="dob" onblur="validateDOB()">
+<div class="error" id="err_dob"></div>
+</td>
+
+<td>SSN #:</td>
+<td>
+<input type="password" name="ssn" oninput="formatSSN(this)">
+<div class="error" id="err_ssn"></div>
+</td>
+</tr>
+
+<tr>
+<td>Address 1:</td>
+<td>
+<input type="text" name="address1" oninput="validateAddress1()">
+<div class="error" id="err_address1"></div>
+</td>
+
+<td>Address 2:</td>
+<td>
+<input type="text" name="address2" oninput="validateAddress2()">
+<div class="error" id="err_address2"></div>
+</td>
+</tr>
+
+<tr>
+<td>City:</td>
+<td>
+<input type="text" name="city" oninput="validateCity()">
+<div class="error" id="err_city"></div>
+</td>
+
+<td>State:</td>
+<td>
+<select name="state" onblur="validateState()">
+<option value="">Select</option>
+<option>AL</option><option>AK</option><option>AZ</option><option>AR</option>
+<option>CA</option><option>CO</option><option>CT</option><option>DE</option>
+<option>FL</option><option>GA</option><option>HI</option><option>ID</option>
+<option>IL</option><option>IN</option><option>IA</option><option>KS</option>
+<option>KY</option><option>LA</option><option>ME</option><option>MD</option>
+<option>MA</option><option>MI</option><option>MN</option><option>MS</option>
+<option>MO</option><option>MT</option><option>NE</option><option>NV</option>
+<option>NH</option><option>NJ</option><option>NM</option><option>NY</option>
+<option>NC</option><option>ND</option><option>OH</option><option>OK</option>
+<option>OR</option><option>PA</option><option>RI</option><option>SC</option>
+<option>SD</option><option>TN</option><option>TX</option><option>UT</option>
+<option>VT</option><option>VA</option><option>WA</option><option>WV</option>
+<option>WI</option><option>WY</option>
+</select>
+<div class="error" id="err_state"></div>
+</td>
+
+<td>Zip:</td>
+<td>
+<input type="text" name="zip_code" oninput="validateZip()">
+<div class="error" id="err_zip"></div>
+</td>
+</tr>
+
+<tr>
+<td>Email:</td>
+<td>
+<input type="text" name="email" oninput="validateEmail()">
+<div class="error" id="err_email"></div>
+</td>
+
+<td>Phone:</td>
+<td>
+<input type="text" name="phone" oninput="validatePhone()">
+<div class="error" id="err_phone"></div>
+</td>
+</tr>
+
+<tr>
+<td colspan="6"><b>Medical Info</b></td>
+</tr>
+
+<tr>
+<td>Conditions:</td>
+<td colspan="5">
+<input type="checkbox" name="conditions"> Chicken Pox
+<input type="checkbox" name="conditions"> Measles
+<input type="checkbox" name="conditions"> COVID-19
+<input type="checkbox" name="conditions"> Small Pox
+<input type="checkbox" name="conditions"> Tetanus
+</td>
+</tr>
+
+<tr>
+<td>Gender:</td>
+<td>
+<input type="radio" name="gender"> Male
+<input type="radio" name="gender"> Female
+<input type="radio" name="gender"> Other
+<div class="error" id="err_gender"></div>
+</td>
+
+<td>Vaccinated:</td>
+<td>
+<input type="radio" name="vaccinated"> Yes
+<input type="radio" name="vaccinated"> No
+<div class="error" id="err_vac"></div>
+</td>
+</tr>
+
+<tr>
+<td>Health:</td>
+<td colspan="5">
+<input type="range" name="healthvalue" min="1" max="10" value="5"
+oninput="updateSlider(this.value)">
+<span id="healthValue">5</span>
+</td>
+</tr>
+
+<tr>
+<td>Symptoms:</td>
+<td colspan="5">
+<textarea name="symptoms"></textarea>
+</td>
+</tr>
+
+<tr>
+<td>User ID:</td>
+<td>
+<input type="text" name="user_id" oninput="validateUserID()">
+<div class="error" id="err_user"></div>
+</td>
+
+<td>Password:</td>
+<td>
+<input type="password" name="password" oninput="validatePassword()">
+<div class="error" id="err_pass"></div>
+</td>
+
+<td>Confirm:</td>
+<td>
+<input type="password" name="confirm_password" oninput="validateConfirmPassword()">
+<div class="error" id="err_confirm"></div>
+</td>
+</tr>
+
+<tr>
+<td colspan="6" style="text-align:center;">
+<input type="button" value="Validate" onclick="runValidation()">
+<input type="submit" value="Submit" id="submitBtn" disabled>
+<input type="reset" value="Clear">
+</td>
+</tr>
+
+</table>
+
+</form>
+</div>
+
+<script>
+document.getElementById("today").innerHTML =
+"Today is: " + new Date().toLocaleDateString();
+</script>
+
+</body>
+</html>

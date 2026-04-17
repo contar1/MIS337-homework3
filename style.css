@@ -1,0 +1,37 @@
+body {
+    font-family: Arial;
+    background: #f4f8fb;
+    margin: 0;
+}
+
+#header {
+    background: #0b5ed7;
+    color: white;
+    text-align: center;
+    padding: 20px;
+}
+
+#main {
+    padding: 20px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+td, th {
+    padding: 8px;
+    border: 1px solid #ccc;
+}
+
+th {
+    background: #0b5ed7;
+    color: white;
+}
+
+.error {
+    color: red;
+    font-size: 12px;
+    height: 16px; /* prevents jumping */
+}
